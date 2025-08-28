@@ -1,35 +1,32 @@
 package app.Populator;
 
 import app.DAO.ParcelDAO;
+import app.ENUMS.DeliveryStatus;
 import app.entities.Parcel;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public class ParcelPopulator {
+
     public static Parcel[] populate(ParcelDAO parcelDAO) {
         Parcel p1 = Parcel.builder()
-                .name("Sansa Stark")
-                .age(22)
-                .phone("123-456-7890")
-                .courseId(1L)
-                .email("sansa@winterfell.com")
-                .status(StudentStatus.ACTIVE)
-                .enrollmentDate(LocalDate.of(2023, 9, 1))
-                .dateOfBirth(LocalDate.of(2001, 5, 15))
+                .trackingNumber("TRACK123")
+                .senderName("Ned Stark")
+                .receiverName("Robert Baratheon")
+                .deliveryStatus(DeliveryStatus.PENDING)
+                .updated(LocalDateTime.now())
                 .build();
-        p1 = ParcelDAO.;
+        p1 = parcelDAO.CreateParcel(p1);
 
         Parcel p2 = Parcel.builder()
-                .name("John Snow")
-                .age(28)
-                .phone("165-456-7456")
-                .courseId(1L)
-                .email("john@winterfell.com")
-                .status(StudentStatus.INACTIVE)
-                .enrollmentDate(LocalDate.of(2023, 10, 5))
-                .dateOfBirth(LocalDate.of(1997, 5, 15))
+                .trackingNumber("TRACK456")
+                .senderName("Daenerys Targaryen")
+                .receiverName("Jon Snow")
+                .deliveryStatus(DeliveryStatus.PENDING)
+                .updated(LocalDateTime.now())
                 .build();
-        p2 = studentDAO.createStudent(s2);
-        return new Student[]{s1, s2};
+        p2 = parcelDAO.CreateParcel(p2);
+
+        return new Parcel[]{p1, p2};
     }
 }

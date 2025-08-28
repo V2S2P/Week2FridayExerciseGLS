@@ -1,7 +1,6 @@
 package app.config;
 
 import app.entities.Parcel;
-import app.entities.Unicorn;
 import app.utils.Utils;
 
 import jakarta.persistence.EntityManagerFactory;
