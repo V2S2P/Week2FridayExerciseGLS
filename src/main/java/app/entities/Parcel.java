@@ -36,10 +36,12 @@ public class Parcel {
     public Parcel() {
     }
 
+    //When we use merge() on an existing "parcel" object, the "updated" variable/column(in the database) will be updated automatically.
     @PreUpdate
     public void onUpdate(){
         this.updated = LocalDateTime.now();
     }
+    //When we use merge() or persist() for a new "parcel" object, the "updated" variable/column(in the database) will be updated automatically.
     @PrePersist
     public void onPersist(){
         this.updated = LocalDateTime.now();
